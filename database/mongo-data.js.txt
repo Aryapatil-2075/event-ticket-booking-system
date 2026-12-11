@@ -1,0 +1,70 @@
+use ticket_booking
+
+db.createCollection("users", {
+  validator: { $jsonSchema: {
+    bsonType: "object",
+    required: ["name", "email", "passwordHash", "role", "createdAt", "updatedAt"],
+    properties: {
+      name:         { bsonType: "string", minLength: 1 },
+      email:        { bsonType: "string", pattern: "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" },
+      passwordHash: { bsonType: "string" },
+      role:         { enum: ["user", "admin"] },
+      createdAt:    { bsonType: "date" },
+      updatedAt:    { bsonType: "date" }
+    }
+  }},
+  validationLevel: "strict",
+  validationAction: "error"
+})
+
+db.createCollection("events", {
+  validator: { $jsonSchema: {
+    bsonType: "object",
+    required: ["eventCode", "name", "venue", "category", "date", "price", "seatsAvailable", "createdBy", "createdAt", "updatedAt"],
+    properties: {
+      eventCode:      { bsonType: "string", pattern: "^[A-Z0-9-]+$" },
+      name:           { bsonType: "string", minLength: 1 },
+      venue:          { bsonType: "string", minLength: 1 },
+      category:       { enum: ["concert", "conference", "sports", "theatre"] },
+      date:           { bsonType: "date" },
+      price:          { bsonType: "number", minimum: 0 },
+      seatsAvailable: { bsonType: "number", minimum: 0 },
+      createdBy:      { bsonType: "objectId" },
+      createdAt:      { bsonType: "date" },
+      updatedAt:      { bsonType: "date" }
+    }
+  }},
+  validationLevel: "strict",
+  validationAction: "error"
+})
+
+db.createCollection("bookings", {
+  validator: { $jsonSchema: {
+    bsonType: "object",
+    required: ["user", "event", "tickets", "unitPrice", "totalPrice", "status", "bookedAt", "createdAt", "updatedAt"],
+    properties: {
+      user:        { bsonType: "objectId" },
+      event:       { bsonType: "objectId" },
+      tickets:     { bsonType: "number", minimum: 1 },
+      unitPrice:   { bsonType: "number", minimum: 0 },
+      totalPrice:  { bsonType: "number", minimum: 0 },
+      status:      { enum: ["confirmed", "cancelled"] },
+      bookedAt:    { bsonType: "date" },
+      cancelledAt: { bsonType: "date" },
+      createdAt:   { bsonType: "date" },
+      updatedAt:   { bsonType: "date" }
+    }
+  }},
+  validationLevel: "strict",
+  validationAction: "error"
+})
+
+// Indexes
+db.users.createIndex({ email: 1 }, { unique: true })
+db.events.createIndex({ eventCode: 1 }, { unique: true })
+db.events.createIndex({ date: 1 })
+db.events.createIndex({ category: 1 })
+db.bookings.createIndex({ user: 1, bookedAt: -1 })
+db.bookings.createIndex({ event: 1, status: 1 })
+
+show collections

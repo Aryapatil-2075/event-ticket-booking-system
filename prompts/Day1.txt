@@ -1,0 +1,28 @@
+I am building an Event Ticket Booking System as a TDD kata.
+
+Stack: Node.js with TypeScript, Express, Mongoose, MongoDB (a real database, not in-memory), JWT authentication, bcrypt for passwords, Jest and Supertest for backend tests. The frontend will later be Vite, React and Tailwind.
+
+Collections:
+- users: name, email (unique, lowercase), passwordHash, role (user|admin, default user), timestamps.
+- events: eventCode (unique, uppercase), name, venue, category (concert|conference|sports|theatre), date (combined date and time, UTC), price (>= 0), seatsAvailable (integer >= 0), createdBy (user ref), timestamps.
+- bookings: user (ref), event (ref), tickets (integer >= 1), unitPrice (snapshot), totalPrice (unitPrice x tickets), status (confirmed|cancelled), bookedAt, cancelledAt, timestamps.
+
+Endpoints:
+- POST /api/auth/register, POST /api/auth/login
+- POST /api/events (admin), GET /api/events (upcoming only), GET /api/events/search (name, venue, category, date range, price range), PUT /api/events/:id (admin), DELETE /api/events/:id (admin)
+- POST /api/events/:id/book with { "tickets": n }, POST /api/events/:id/add-seats with { "seats": n } (admin)
+- GET /api/bookings/me, POST /api/bookings/:id/cancel (owner only, before the event starts, not twice)
+
+Business rules:
+- Event codes are unique. Duplicates are rejected with a clear error.
+- Tickets must be a whole number >= 1 and <= seatsAvailable. Invalid requests change nothing.
+- Past events cannot be booked.
+- Cancelling returns the tickets to seatsAvailable.
+
+Rules for every reply:
+1. Follow TDD: write failing tests first, show me the failing output, then write the minimum code to pass, then refactor.
+2. Implement only what is specified. Do not add extra endpoints or features.
+3. If something is ambiguous, state your assumption in one sentence before coding.
+4. Use correct status codes: 400 validation, 401 unauthenticated, 403 forbidden, 404 not found, 409 conflict. Errors return { "error": "message" }.
+5. Read secrets from environment variables. Never hard-code them.
+6. Keep code clean: SOLID-style separation of routes, services, models and middleware, with meaningful names and comments.
