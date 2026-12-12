@@ -1,0 +1,22 @@
+> API and data structure
+Can you explain how my backend is organised?
+Follow a request to create an event, from app.ts through the router, middleware, service and model.
+Explain why the password hash is hidden, why email is unique and lowercase, and why dates are stored in UTC.
+Explain how the indexes help the list and search queries.
+Keep it to what is in my code, then quiz me with a few questions.
+
+> JWT authentication
+Walk me through register and login.
+What goes inside the token, and why does it expire after an hour?
+Where does the secret come from?
+How do requireAuth and requireAdmin decide access?
+Point out any weaknesses and what I should change for production.
+Ask me how I would stop a demoted admin from using an old token.
+
+> Testing
+Why do the tests run one at a time?
+Why is the database cleared before each test?
+Why does the test helper refuse to run unless the database name contains "test"?
+How do the fixtures log in as an admin?
+What does a red test mean, and when should I commit one?
+If I paste a failing test, ask me one question at a time instead of giving the fix.
