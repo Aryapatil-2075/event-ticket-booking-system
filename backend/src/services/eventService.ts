@@ -82,6 +82,14 @@ export async function deleteEvent(id: string): Promise<void> {
   if (!deleted) throw new AppError(404, NOT_FOUND);
 }
 
+export async function addSeats(id: string, seats: unknown): Promise<EventDocument> {
+  requireObjectId(id, NOT_FOUND);
+  const count = requireInteger(seats, 'seats', 1);
+  const event = await EventModel.findByIdAndUpdate(id, { $inc: { seatsAvailable: count } }, { new: true });
+  if (!event) throw new AppError(404, NOT_FOUND);
+  return event;
+}
+
 export function listUpcomingEvents(now = new Date()) {
   return EventModel.find({ date: { $gt: now } }).sort({ date: 1 });
 }
