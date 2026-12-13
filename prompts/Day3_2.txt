@@ -1,0 +1,23 @@
+> Admin form test
+I need an admin event form. Can you write the test first?
+If I click save with empty fields it should say "All fields are required." and not submit.
+If the API fails, the error should show up.
+Show me the test and why it fails right now. Don't write the form yet.
+
+> Admin form and admin page
+Now make the form pass the test. Fields are code, name, venue, category, date and time, price and seats.
+Then build an admin page with a table and buttons for add, edit, delete and add seats.
+Ask me to confirm before deleting.
+Explain how the datetime value gets converted before it's sent.
+
+> Admin protection and navbar
+Only admins should see the Admin link and open /admin.
+Admins shouldn't see the My Bookings link.
+What's the difference between hiding a link and protecting the API?
+How do I check that a normal user gets a 403 from the API?
+
+> Final check
+Check the whole frontend before I submit.
+Look for anything that could break the tests, the build or the app.
+Don't add new features.
+Explain each problem in a sentence or two.
