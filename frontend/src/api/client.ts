@@ -42,6 +42,16 @@ export interface AuthResponse {
   user: User;
 }
 
+export interface EventPayload {
+  eventCode: string;
+  name: string;
+  venue: string;
+  category: string;
+  date: string;
+  price: number;
+  seatsAvailable: number;
+}
+
 export const api = {
   login: (email: string, password: string) =>
     apiRequest<AuthResponse>('/auth/login', { method: 'POST', body: { email, password } }),
@@ -55,4 +65,11 @@ export const api = {
   myBookings: () => apiRequest<Booking[]>('/bookings/me'),
   cancelBooking: (bookingId: string) =>
     apiRequest<Booking>(`/bookings/${bookingId}/cancel`, { method: 'POST' }),
+  createEvent: (payload: EventPayload) =>
+    apiRequest<EventItem>('/events', { method: 'POST', body: payload }),
+  updateEvent: (eventId: string, payload: Partial<EventPayload>) =>
+    apiRequest<EventItem>(`/events/${eventId}`, { method: 'PUT', body: payload }),
+  deleteEvent: (eventId: string) => apiRequest<void>(`/events/${eventId}`, { method: 'DELETE' }),
+  addSeats: (eventId: string, seats: number) =>
+    apiRequest<EventItem>(`/events/${eventId}/add-seats`, { method: 'POST', body: { seats } }),
 };
