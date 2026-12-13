@@ -111,6 +111,12 @@ Business rules: seats are updated atomically, a user cannot book more seats than
     <td width="50%"><img src="images/14.png" width="100%" alt="Bookings after admin changes"><br><sub>Bookings page after admin changes</sub></td>
   </tr>
 </table>
+
+
+## Development Approach (Red-Green-Refactor)
+
+Each feature was developed as a failing test first (red commit), followed by the implementation that makes it pass (green commit), and then cleanup (refactor commit). Commit history shows this sequence. AI co-author trailers appear on commits where AI helped.
+
 ## My AI Usage
 
 **Tools I used:** Claude and ChatGPT.
@@ -124,8 +130,4 @@ I used ChatGPT to help me write test cases. I described the behaviour I wanted t
 **What I did myself:** I wrote the schema, the business rules, the middleware and the React components. I ran the tests and read the failures before changing anything.
 
 **Reflection:** Using Claude at the start helped me see the whole flow before I wrote any code, which saved time later. ChatGPT made it quicker to think of edge cases I might have missed. The main thing I learned is that AI answers need checking. Some of the suggestions didn't match my setup, so I had to test each one before I trusted it.
-
-## Development Approach (Red-Green-Refactor)
-
-Each feature was developed as a failing test first (red commit), followed by the implementation that makes it pass (green commit), and then cleanup (refactor commit). Commit history shows this sequence. AI co-author trailers appear on commits where AI helped.
 
