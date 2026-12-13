@@ -1,0 +1,54 @@
+> Setup
+I'm building the React frontend for my event ticket booking backend.
+I'm using Vite with React and TypeScript, Tailwind CSS 3, React Router, and Vitest with Testing Library.
+The backend runs on port 4000.
+Help me set up the Vite proxy so /api requests go to the backend.
+Explain what each config file does.
+Make sure the project has a "test" script that runs Vitest.
+Don't write feature code yet.
+
+> Test first for login
+I want to practise test-driven development.
+Before writing the login page, write a Vitest and Testing Library test for it.
+Submitting the form should call the login function with the email and password.
+An error from the API should show in an alert.
+Show me the test and explain why it should fail right now.
+Don't write the component yet.
+
+> Login and auth state
+The login test exists and fails.
+Help me build the login page.
+Then build an AuthContext that stores the token and user in localStorage.
+Then build a ProtectedRoute that redirects to /login when there is no user.
+Explain each part as you write it.
+Keep the code simple enough that I can explain it in an interview.
+
+> Booking button
+Write a test first for a BookButton component.
+The button should be disabled when the event is sold out or has already started.
+It should be enabled otherwise.
+When I choose a number of tickets and click Book, it should call onBook with that number.
+Show me the failing test first.
+Then write the minimum component code to make it pass.
+
+> Search
+I need a search form with name, category, min price and max price fields.
+Write the test first.
+It should check that only fields with values are sent to onSearch.
+Then write the component.
+Explain why I'm not sending empty fields.
+
+> My Bookings
+Help me write a test for a My Bookings page.
+Only confirmed bookings for events that haven't started should show a Cancel button.
+Write the test first and confirm it fails.
+Then build the page.
+Explain the canCancel function.
+Explain why the check happens in the frontend as well as in the backend.
+
+>  Table view
+The card layout is hard to search when there are many events.
+Help me change the dashboard to show events in a table.
+Columns should be code, name, venue, category, date, price, seats and the booking control.
+Explain why a table is easier to scan.
+Tell me what to commit as a separate refactor step.
