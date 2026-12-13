@@ -6,8 +6,7 @@ const now = new Date();
 db.users.insertMany([
   { name: "Admin User", email: "admin@example.com", passwordHash: "$2b$10$YHF7qPbzUPBxxVIUx3tIK.oqqcpCekKjo01exfFNKTL3tUJGyUukm", role: "admin", createdAt: now, updatedAt: now },
   { name: "Alice Sharma", email: "alice@example.com", passwordHash: "$2b$10$5UOSBwKZPiyooKjcVXD24e.546C57Ry1LhBgjgRl75u4uy2of9MzK", role: "user", createdAt: now, updatedAt: now },
-  { name: "Bob Mehta", email: "bob@example.com", passwordHash: "$2b$10$6aUCSFcseX3oyY4mcYZuB.2BNkJKQeCE.wn1fSUttGizPcjQ9OAQK
-", role: "user", createdAt: now, updatedAt: now }
+  { name: "Bob Mehta", email: "bob@example.com", passwordHash: "$2b$10$6aUCSFcseX3oyY4mcYZuB.2BNkJKQeCE.wn1fSUttGizPcjQ9OAQK", role: "user", createdAt: now, updatedAt: now }
 ]);
 
 const adminId = db.users.findOne({ email: "admin@example.com" })._id;
